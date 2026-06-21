@@ -1,0 +1,2 @@
+user credentials: pwbatchtest@open.com-pw123
+page title is: My Account

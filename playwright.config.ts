@@ -12,13 +12,21 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
+  reporter: [
+    ["list"],
+    ["html", { outputFolder: "reports/html-report", open: "never" }],
+    ["allure-playwright", {
+      outputFolder: "allure-results",
+      suiteTitle: true,
+    }],
+  ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     baseURL: 'https://naveenautomationlabs.com/',
     screenshot:'only-on-failure',
     video:'retain-on-failure',
     trace: 'on-first-retry',
+    headless: false
   },
 
   /* Configure projects for major browsers */
